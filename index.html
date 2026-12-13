@@ -2,132 +2,314 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>بنان BENEN | المساعد الذكي لتعليم العربية للناطقين بغيرها</title>
-<meta name="description" content="بنان BENEN: نظرية في هندسة الأوامر لتعليم العربية للناطقين بغيرها، ومنصة تفاعلية للمتعلم والمعلم. د. أحمد درويش مؤذن، جامعة أوندوكوز مايس.">
+<meta name="description" content="بنان BENEN: المساعد الذكي لتعليم العربية للناطقين بغيرها، مبني على نظرية بنان في هندسة الأوامر.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://benenapp.github.io/">
 <meta property="og:site_name" content="BENEN بنان">
-<meta property="og:title" content="بنان BENEN | المساعد الذكي لتعليم العربية للناطقين بغيرها">
-<meta property="og:description" content="نظرية في هندسة الأوامر ومنصة تفاعلية للمتعلم والمعلم. د. أحمد درويش مؤذن، جامعة أوندوكوز مايس.">
+<meta property="og:title" content="بنان BENEN">
+<meta property="og:description" content="المساعد الذكي لتعليم العربية للناطقين بغيرها">
 <meta property="og:image" content="https://benenapp.github.io/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:locale" content="ar_AR">
-<meta property="og:locale:alternate" content="tr_TR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://benenapp.github.io/og.png">
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cinzel:wght@600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cinzel:wght@600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
 <style>
-:root{--bg:#F6F2E6;--surface:#FFFDF6;--ink:#1E2619;--muted:#5D6551;--olive:#4A5B27;--gold:#A9822F;--gold-soft:#F1E6C8;--line:#DCD3BB;
---f-ar:"Amiri",serif;--f-ui:"IBM Plex Sans Arabic",Tahoma,sans-serif}
-@media (prefers-color-scheme:dark){:root{--bg:#131711;--surface:#1B2018;--ink:#ECE8DA;--muted:#A7AD95;--olive:#A6BA6E;--gold:#D6B46C;--gold-soft:#3A3322;--line:#323A2C}}
-[lang="tr"]{--f-ui:"IBM Plex Sans","Segoe UI",sans-serif}
+:root{
+  --bg:#F6F2E6; --surface:#FFFDF6; --sunk:#EFE9D8; --ink:#1E2619; --muted:#5D6551;
+  --olive:#4A5B27; --olive-ink:#FFFDF6; --gold:#A9822F; --gold-soft:#F1E6C8; --line:#DCD3BB;
+  --shadow:0 14px 34px -22px rgba(40,48,20,.55);
+  --f-ar:"Amiri","Noto Naskh Arabic","Traditional Arabic",serif;
+  --f-ui:"IBM Plex Sans Arabic","Segoe UI","Noto Sans Arabic",Tahoma,sans-serif;
+  --lapis:#1F4E79; --lapis-2:#2C6AA0; --emerald:#2F5D3A; --emerald-2:#4A7A35;
+  --ok-soft:#E1F0E5; --bad:#A8432C; --bad-soft:#F7E2DB;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#131711; --surface:#1B2018; --sunk:#232A1F; --ink:#ECE8DA; --muted:#A7AD95;
+  --olive:#A6BA6E; --olive-ink:#141810; --gold:#D6B46C; --gold-soft:#3A3322; --line:#323A2C;
+  --ok-soft:#1F3326; --bad:#E59682; --bad-soft:#3C2620;
+  --shadow:0 14px 34px -22px rgba(0,0,0,.8); color-scheme:dark}}
+[lang="en"],[lang="tr"]{--f-ui:"IBM Plex Sans","Segoe UI",Roboto,Helvetica,Arial,"IBM Plex Sans Arabic",sans-serif}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-ui);font-size:17px;line-height:1.75}
-.wrap{max-width:960px;margin-inline:auto;padding-inline:clamp(16px,4vw,32px)}
-header{display:flex;justify-content:space-between;align-items:center;padding-block:18px;border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700}
-.brand .lat{font-family:"Cinzel",serif;letter-spacing:.12em;color:var(--gold)}
-.brand .arb{font-family:var(--f-ar);font-size:1.6em;color:var(--olive)}
-.lang{display:flex;gap:6px}
-.lang button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer;font:inherit;font-size:.9em}
-.lang button[aria-pressed="true"]{background:var(--olive);color:var(--surface);border-color:var(--olive)}
-.hero{text-align:center;padding-block:clamp(48px,10vw,96px) 40px}
-.hero h1{font-family:var(--f-ar);font-size:clamp(2.6em,8vw,4.2em);color:var(--olive);margin:0;line-height:1.3}
-.hero .sub{font-size:1.2em;margin:12px auto 0;max-width:38em}
-.hero .note{color:var(--muted);margin-top:10px;font-size:.95em}
-.cta{display:inline-block;margin-top:30px;background:var(--olive);color:var(--surface);text-decoration:none;font-weight:600;padding:14px 34px;border-radius:14px;font-size:1.1em;box-shadow:0 14px 34px -22px rgba(40,48,20,.6)}
-.cta:hover{filter:brightness(1.08)}
-h2{font-size:1.4em;color:var(--olive);margin:48px 0 16px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
-.card .ar{font-family:var(--f-ar);font-size:1.5em;color:var(--gold);display:block}
-.card .en{font-size:.85em;color:var(--muted)}
-.card p{margin:8px 0 0;font-size:.95em}
-.paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
-.book{background:var(--gold-soft);border-radius:14px;padding:22px;margin-top:14px}
-.book .t{font-family:var(--f-ar);font-size:1.35em;direction:rtl;display:block}
-footer{border-top:1px solid var(--line);margin-top:56px;padding-block:24px;color:var(--muted);font-size:.92em;text-align:center}
-footer a{color:var(--olive)}
-[data-l]{display:none}
-html[lang="ar"] [data-l="ar"],html[lang="tr"] [data-l="tr"]{display:revert}
+html{padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-ui);font-size:16px;line-height:1.7}
+button{font:inherit;color:inherit}
+a{color:inherit}
+.wrap{max-width:1080px;margin-inline:auto;padding-inline:clamp(16px,4vw,32px)}
+h1,h2,h3{text-wrap:balance;line-height:1.3;margin:0}
+p{margin:0}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
+.ic{width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.22em}
+[dir="ltr"] .fwd{transform:scaleX(-1)}
+.icb{display:inline-grid;place-items:center;flex:none;width:46px;height:46px;border-radius:14px}
+.icb .ic{width:24px;height:24px}
+
+/* header */
+.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .bar{display:flex;align-items:center;gap:16px;padding-block:10px;min-height:84px}
+.brand{display:flex;align-items:center;gap:7px;text-decoration:none;color:inherit;min-width:0}
+.logo{width:54px;height:54px;flex:none;filter:drop-shadow(0 6px 10px rgba(40,48,20,.22))}
+.wm{display:grid;justify-items:center;text-align:center;line-height:1;gap:2px}
+.wm .be{font-family:"Cinzel","Trajan Pro",Georgia,serif;font-weight:600;font-size:.98rem;letter-spacing:.16em;padding-inline-start:.16em;color:var(--gold);line-height:1}
+.wm .bn{font-family:var(--f-ar);font-size:2.1rem;font-weight:700;color:var(--olive);line-height:1.55;margin-bottom:-.18em}
+.hdesc{margin:0;max-width:26ch;padding-inline-start:14px;border-inline-start:2px solid var(--gold);font-size:.95rem;font-weight:600;line-height:1.45}
+.tools{display:flex;align-items:center;gap:8px;margin-inline-start:auto;flex-wrap:wrap;justify-content:flex-end}
+.iconbtn{display:inline-flex;align-items:center;gap:6px;height:40px;padding-inline:12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-weight:500;font-size:.92rem;text-decoration:none}
+.iconbtn:hover{border-color:var(--olive);color:var(--olive)}
+.langseg{display:inline-flex;align-items:center;gap:2px;height:40px;padding:3px;border-radius:12px;border:1px solid var(--line);background:var(--surface)}
+.langseg .ic{margin-inline:6px 2px;color:var(--muted)}
+.langseg button{height:32px;min-width:38px;padding-inline:9px;border:0;border-radius:9px;background:none;cursor:pointer;font-weight:600;font-size:.85rem;color:var(--muted)}
+.langseg button[data-ui="ar"]{font-family:var(--f-ar);font-size:1.05rem}
+.langseg button[aria-pressed="true"]{background:var(--olive);color:var(--olive-ink)}
+.langseg button:hover:not([aria-pressed="true"]){background:var(--sunk);color:var(--ink)}
+
+main{padding-block:28px 40px}
+.screen{display:grid;gap:18px}
+
+/* hero */
+.hero{position:relative;display:grid;justify-items:center;text-align:center;gap:4px;padding:clamp(18px,3.4vw,32px) clamp(20px,5vw,48px);border-radius:24px;background:var(--surface);border:1px solid var(--line);overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;opacity:.16;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23A9822F' stroke-width='1.2'%3E%3Crect x='21' y='21' width='30' height='30'/%3E%3Crect x='21' y='21' width='30' height='30' transform='rotate(45 36 36)'/%3E%3Ccircle cx='36' cy='36' r='7'/%3E%3Cpath d='M0 36h14M58 36h14M36 0v14M36 58v14'/%3E%3C/g%3E%3C/svg%3E");
+  -webkit-mask-image:radial-gradient(ellipse at center,#000 0%,transparent 72%);mask-image:radial-gradient(ellipse at center,#000 0%,transparent 72%)}
+.hero > *{position:relative}
+.hero .mark{font-family:var(--f-ar);font-size:clamp(3.2rem,8vw,5rem);line-height:1.45;color:var(--olive);font-weight:700}
+.orn{display:flex;align-items:center;gap:12px;color:var(--gold);width:min(300px,70%)}
+.orn span{flex:1;height:1px;background:currentColor;opacity:.6}
+.orn svg{width:18px;height:18px}
+.hero .tag{font-size:clamp(1.15rem,3vw,1.5rem);font-weight:700;margin-top:4px}
+.hero .lead{max-width:62ch;margin-top:2px;color:var(--muted)}
+.hero .lead b{color:var(--ink);font-weight:700}
+
+/* role cards */
+.paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px}
+.path{--c1:var(--emerald);--c2:var(--emerald-2);position:relative;overflow:hidden;isolation:isolate;display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:16px;row-gap:4px;padding:18px 22px;text-align:start;text-decoration:none;border-radius:20px;background:linear-gradient(145deg,var(--c1),var(--c2));color:#FFFDF6;box-shadow:0 16px 32px -24px var(--c1);transition:transform .2s,box-shadow .2s}
+.path.teacher{--c1:var(--lapis);--c2:var(--lapis-2)}
+.path::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.08;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23FFFFFF' stroke-width='1'%3E%3Crect x='16' y='16' width='24' height='24'/%3E%3Crect x='16' y='16' width='24' height='24' transform='rotate(45 28 28)'/%3E%3C/g%3E%3C/svg%3E")}
+.path:hover{transform:translateY(-3px);box-shadow:0 24px 42px -22px var(--c1)}
+.path .orn-art{position:absolute;z-index:-1;inset-block:4px;inset-inline-end:8px;height:calc(100% - 8px);width:auto;aspect-ratio:320/140;max-width:58%;opacity:.34;pointer-events:none}
+.path .icb{grid-row:span 3;align-self:center;background:rgba(255,253,246,.16);color:#FFFDF6}
+.path h2{font-size:1.35rem}
+.path p{color:rgba(255,253,246,.88);font-size:.95rem}
+.path .go{justify-self:start;display:inline-flex;align-items:center;gap:8px;margin-top:4px;padding:6px 14px;border-radius:999px;background:#E9C77B;color:#1E2619;font-weight:700;font-size:.92rem}
+
+.theory{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 14px;align-items:center;font-size:.92rem;color:var(--muted);text-align:center}
+.fw{display:inline-flex;gap:6px;align-items:baseline;border:1px solid var(--line);border-radius:999px;padding:3px 12px;background:var(--surface)}
+.fw b{color:var(--gold);letter-spacing:.06em;font-family:ui-monospace,Menlo,monospace}
+.fw.benen{background:var(--olive);color:var(--olive-ink);border-color:var(--olive)}
+.fw.benen b{color:#E9C77B;font-family:var(--f-ar);letter-spacing:0;font-size:1.1rem}
+
+/* about dialog */
+.modal{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px;background:color-mix(in srgb,#0b0d08 55%,transparent)}
+.modal[hidden]{display:none}
+.dialog{position:relative;width:100%;max-width:680px;max-height:min(88vh,860px);overflow:auto;background:var(--surface);border-radius:22px;border:1px solid var(--line);padding:clamp(20px,4vw,32px);display:grid;gap:16px;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.dialog .x{position:absolute;top:14px;inset-inline-end:14px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--bg);display:grid;place-items:center;cursor:pointer}
+.dialog h2{font-size:1.6rem;padding-inline-end:44px}
+.dialog h3{font-size:1.08rem;color:var(--olive)}
+.b5{display:grid;gap:8px}
+.b5 div{display:grid;grid-template-columns:110px 1fr;gap:10px;padding:8px 12px;border-radius:10px;background:var(--sunk)}
+.b5 div.naqd{background:var(--gold-soft)}
+.b5 b{font-family:var(--f-ar);font-size:1.2rem;color:var(--olive)}
+.b5 small{display:block;font-size:.78rem;color:var(--gold);font-family:var(--f-ui);font-weight:600}
+.book{padding:16px;border-radius:14px;background:var(--gold-soft);display:grid;gap:6px}
+.book .bt{font-family:var(--f-ar);font-size:1.25rem;font-weight:700;direction:rtl;line-height:1.8}
+.nonprofit{padding:12px 14px;border-radius:12px;background:var(--ok-soft)}
+
+footer{border-top:1px solid var(--line);padding-block:28px 32px;color:var(--muted);font-size:.9rem;text-align:center;background:var(--surface)}
+footer .wrap{display:grid;gap:8px;justify-items:center}
+footer .fname{display:flex;align-items:center;gap:10px}
+footer .fname svg{width:40px;height:40px}
+footer .wm .bn{font-size:1.6rem}
+footer .small{font-size:.82rem}
+footer .copy{font-size:.8rem;opacity:.85}
+footer .nocopyf{max-width:70ch;opacity:.75}
+
+@media (max-width:860px){.hdesc{font-size:.85rem;max-width:20ch}}
+@media (max-width:640px){
+  .top{position:relative}
+  .top .bar{flex-wrap:wrap;min-height:0;gap:10px;padding-block:10px 8px}
+  .hdesc{order:2;width:100%;max-width:none;border:0;padding:0;text-align:center;font-size:.82rem;color:var(--muted);font-weight:500}
+  .tools{order:3;width:100%;justify-content:space-between;flex-wrap:nowrap;gap:6px}
+  .langseg{margin-inline-end:auto}
+  .wm .bn{font-size:1.9rem}.logo{width:46px;height:46px}
+  main{padding-block:16px 28px}
+  .screen{gap:12px}
+  .hero{padding:20px 16px;border-radius:18px}
+  .path{padding:14px 16px;border-radius:16px}
+  .path h2{font-size:1.18rem}.path p{font-size:.88rem}
+  .path .icb{width:40px;height:40px}
+  .theory{font-size:.82rem;gap:6px}
+  .modal{padding:10px;align-items:end}
+  .dialog{max-height:92vh;border-radius:20px 20px 14px 14px;padding:18px}
+}
+@media (max-width:520px){.iconbtn .lbl-sm{display:none}.iconbtn{padding-inline:10px}.b5 div{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header>
-  <div class="brand"><span class="arb">بَنَان</span><span class="lat">BENEN</span></div>
-  <div class="lang">
-    <button type="button" data-set="ar" aria-pressed="true">العربية</button>
-    <button type="button" data-set="tr" aria-pressed="false">Türkçe</button>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <linearGradient id="lgO" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6A8236"/><stop offset="1" stop-color="#2C3915"/></linearGradient>
+  <clipPath id="lgClip"><circle cx="32" cy="32" r="29"/></clipPath>
+  <symbol id="logo" viewBox="0 0 64 64"><circle cx="32" cy="32" r="29.5" fill="url(#lgO)"/><circle cx="32" cy="32" r="26.2" fill="none" stroke="#E9C77B" stroke-opacity=".6" stroke-width="1"/><path d="M20.5 18v23l18.5-11.5z" fill="#FFFDF6" stroke="#FFFDF6" stroke-width="2.4" stroke-linejoin="round"/><g stroke="#E9C77B" stroke-width="1.5" fill="none" stroke-linecap="round"><path d="M41.4 31.2A6 6 0 0 1 45.9 37.6"/><path d="M42.4 27.4A10 10 0 0 1 49.8 38.4"/></g><g clip-path="url(#lgClip)"><g transform="translate(42.2 42.6) rotate(-37)"><rect x="-8.5" y="-7" width="17" height="46" rx="8.5" fill="#FFFDF6" fill-opacity=".3" stroke="#FFFDF6" stroke-opacity=".8" stroke-width="1.2"/><g fill="none" stroke="#FFFDF6" stroke-opacity=".9" stroke-width=".7" stroke-linecap="round"><path d="M-1.8 3.4a1.8 1.8 0 0 1 3.6 0"/><path d="M-3.4 3.8a3.4 3.4 0 0 1 6.8 0"/><path d="M-5 4.4a5 5.2 0 0 1 10 0"/><path d="M-6.4 5.4a6.4 6.6 0 0 1 12.8 0"/><path d="M-6.6 9.6a6.6 6 0 0 1 13.2 0"/><path d="M-6 13.4a6 5.2 0 0 1 12 0"/></g></g></g></symbol>
+  <symbol id="callig" viewBox="0 0 320 140"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#E9C77B" stroke-width="1.8"><path d="M6 76c22-28 44 28 66 0s44 28 66 0 44 28 66 0 44 28 66 0 44 28 66 0"/><path d="M28 62c-8-14 6-24 14-14 5 7-2 13-7 8"/><path d="M94 90c8 14-6 24-14 14-5-7 2-13 7-8"/><path d="M160 62c-8-14 6-24 14-14 5 7-2 13-7 8"/><path d="M226 90c8 14-6 24-14 14-5-7 2-13 7-8"/><path d="M292 62c-8-14 6-24 14-14 5 7-2 13-7 8"/></g><g stroke="#FFFDF6" stroke-width="1.2" stroke-opacity=".85"><path d="M50 86c-2-12 8-18 14-12-4 8-9 11-14 12z"/><path d="M116 66c2 12-8 18-14 12 4-8 9-11 14-12z"/><path d="M182 86c-2-12 8-18 14-12-4 8-9 11-14 12z"/><path d="M248 66c2 12-8 18-14 12 4-8 9-11 14-12z"/><path d="M60 44c6-6 14-2 12 6-6 1-10-1-12-6zM126 108c6 6 14 2 12-6-6-1-10 1-12 6zM192 44c6-6 14-2 12 6-6 1-10-1-12-6zM258 108c6 6 14 2 12-6-6-1-10 1-12 6z"/><circle cx="72" cy="58" r="2.4"/><circle cx="138" cy="94" r="2.4"/><circle cx="204" cy="58" r="2.4"/><circle cx="270" cy="94" r="2.4"/></g></g></symbol>
+  <symbol id="i-star8" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" style="fill:currentColor"/><rect x="6" y="6" width="12" height="12" transform="rotate(45 12 12)" style="fill:currentColor"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><path d="M12 7.5h.01"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></symbol>
+  <symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9.5 12 5l10 4.5-10 4.5z"/><path d="M6 11.5V16c0 1.4 2.7 3 6 3s6-1.6 6-3v-4.5"/><path d="M22 9.5V15"/></symbol>
+  <symbol id="i-board" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M12 16v4M8 20h8M7 8h6M7 11.5h9"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="./"><svg class="logo" aria-hidden="true"><use href="#logo"/></svg><span class="wm"><span class="bn">بَنَان</span><span class="be">BENEN</span></span></a>
+    <p class="hdesc" data-t="brandSub"></p>
+    <nav class="tools">
+      <div class="langseg" role="group" data-t-aria="langLabel"><svg class="ic"><use href="#i-globe"/></svg><button type="button" data-ui="ar" aria-pressed="true" lang="ar">ع</button><button type="button" data-ui="en" aria-pressed="false" lang="en">EN</button><button type="button" data-ui="tr" aria-pressed="false" lang="tr">TR</button></div>
+      <button class="iconbtn" type="button" id="aboutBtn"><svg class="ic"><use href="#i-info"/></svg><span class="lbl-sm" data-t="about"></span></button>
+      <a class="iconbtn" href="./"><svg class="ic"><use href="#i-home"/></svg><span class="lbl-sm" data-t="home"></span></a>
+    </nav>
   </div>
 </header>
 
-<section class="hero">
-  <h1>بَنَان</h1>
-  <p class="sub" data-l="ar">المساعد الذكي لتعليم العربية للناطقين بغيرها</p>
-  <p class="sub" data-l="tr">Ana Dili Arapça Olmayanlara Arapça Öğretiminde Yapay Zekâ Asistanı</p>
-  <p class="note" data-l="ar">مشروع تعليمي خيري غير ربحي في مراحله التجريبية</p>
-  <p class="note" data-l="tr">Deneme aşamasında, kâr amacı gütmeyen bir eğitim projesi</p>
-  <a class="cta" href="https://claude.ai/artifact/6BMVuTDjGztJNbyBzHPZxV" target="_blank" rel="noopener">
-    <span data-l="ar">ادخل إلى المنصة</span><span data-l="tr">Platforma Gir</span>
-  </a>
-</section>
+<main class="wrap">
+  <section class="screen">
+    <div class="hero">
+      <div class="mark">بَنَان</div>
+      <div class="orn" aria-hidden="true"><span></span><svg><use href="#i-star8"/></svg><span></span></div>
+      <h1 class="tag" data-t="tagline"></h1>
+      <p class="lead" data-t-html="homeLead"></p>
+    </div>
+    <div class="paths">
+      <a class="path learner" href="https://claude.ai/artifact/6BMVuTDjGztJNbyBzHPZxV" target="_blank" rel="noopener">
+        <svg class="orn-art" aria-hidden="true"><use href="#callig"/></svg>
+        <span class="icb"><svg class="ic"><use href="#i-cap"/></svg></span>
+        <h2 data-t="iLearner"></h2><p data-t="iLearnerSub"></p>
+        <span class="go"><span data-t="startLearning"></span><svg class="ic fwd"><use href="#i-arrow"/></svg></span>
+      </a>
+      <a class="path teacher" href="https://claude.ai/artifact/6BMVuTDjGztJNbyBzHPZxV" target="_blank" rel="noopener">
+        <svg class="orn-art" aria-hidden="true"><use href="#callig"/></svg>
+        <span class="icb"><svg class="ic"><use href="#i-board"/></svg></span>
+        <h2 data-t="iTeacher"></h2><p data-t="iTeacherSub"></p>
+        <span class="go"><span data-t="enterTeacher"></span><svg class="ic fwd"><use href="#i-arrow"/></svg></span>
+      </a>
+    </div>
+    <div class="theory"><span data-t="theoryLine1"></span><span class="fw"><b>PARTS</b><span data-t="fwParts"></span></span><span class="fw"><b>CLEAR</b><span data-t="fwClear"></span></span><span class="fw"><b>REFINE</b><span data-t="fwRefine"></span></span><span data-t="theoryLine2"></span><span class="fw benen"><b>بَنَان</b><span>BENEN</span></span></div>
+  </section>
+</main>
 
-<h2 data-l="ar">ما بنان؟</h2>
-<h2 data-l="tr">BENEN nedir?</h2>
-<p data-l="ar">بنان نظرية في هندسة الأوامر لتعليم العربية للناطقين بغيرها، تقوم على مبدأ البلاغة «مطابقة الكلام لمقتضى الحال» وعلى فكرة المخاطَب المزدوج: النموذج الذكي والمتعلم معًا. جُرّبت النظرية في الفصل الدراسي، ونُشرت نتائج التجربة في الكتاب.</p>
-<p data-l="tr">BENEN, Ana Dili Arapça Olmayanlara Arapça öğretimi için geliştirilmiş bir prompt mühendisliği kuramıdır. Belâgatteki “sözün hâlin gereğine uygunluğu” ilkesine ve çifte muhatap fikrine, yani yapay zekâ modeli ile öğrencinin birlikte muhatap alınmasına dayanır. Kuram sınıf ortamında denenmiş, deneme sonuçları kitapta yayımlanmıştır.</p>
+<footer><div class="wrap">
+  <div class="fname"><svg aria-hidden="true"><use href="#logo"/></svg><span class="wm"><span class="bn">بَنَان</span><span class="be">BENEN</span></span></div>
+  <div data-t="footerTheory"></div>
+  <div class="small" data-t="footerNonprofit"></div>
+  <div class="copy" data-t="rights"></div>
+  <div class="copy nocopyf" data-t="noCopy"></div>
+</div></footer>
 
-<h2 data-l="ar">العناصر الخمسة</h2>
-<h2 data-l="tr">Beş Unsur</h2>
-<div class="grid">
-  <div class="card"><span class="ar">المقام</span><span class="en">Background</span>
-    <p data-l="ar">سياق المتعلم ومستواه وهدفه.</p><p data-l="tr">Öğrencinin bağlamı, düzeyi ve hedefi.</p></div>
-  <div class="card"><span class="ar">الإيجاز</span><span class="en">Economy</span>
-    <p data-l="ar">أمر قصير واضح بلا حشو.</p><p data-l="tr">Kısa, açık ve gereksiz sözden arınmış prompt.</p></div>
-  <div class="card"><span class="ar">النَّظْم</span><span class="en">Nazm</span>
-    <p data-l="ar">ترتيب أجزاء الأمر ترتيبًا يخدم المعنى.</p><p data-l="tr">Prompt parçalarının anlama hizmet eden düzeni.</p></div>
-  <div class="card"><span class="ar">التمثيل</span><span class="en">Exemplification</span>
-    <p data-l="ar">أمثلة توجّه النموذج إلى المطلوب.</p><p data-l="tr">Modeli istenen sonuca yönlendiren örnekler.</p></div>
-  <div class="card"><span class="ar">النقد</span><span class="en">Naqd</span>
-    <p data-l="ar">تقويم المخرجات في دورة مراجعة.</p><p data-l="tr">Çıktının bir gözden geçirme döngüsünde değerlendirilmesi.</p></div>
+<div class="modal" id="aboutModal" hidden>
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+    <button class="x" type="button" id="aboutClose" data-t-aria="close"><svg class="ic"><use href="#i-x"/></svg></button>
+    <h2 id="aboutTitle" data-t="aboutTitle"></h2>
+    <p data-t="aboutIntro"></p>
+    <h3 data-t="fiveTitle"></h3>
+    <div class="b5">
+      <div><b>المقام<small>Background</small></b><span data-t="b1"></span></div>
+      <div><b>الإيجاز<small>Economy</small></b><span data-t="b2"></span></div>
+      <div><b>النَّظْم<small>Nazm</small></b><span data-t="b3"></span></div>
+      <div><b>التمثيل<small>Exemplification</small></b><span data-t="b4"></span></div>
+      <div class="naqd"><b>النقد<small>Naqd</small></b><span data-t="b5"></span></div>
+    </div>
+    <div class="book"><small data-t="bookLabel" style="color:var(--gold);font-weight:700"></small><span class="bt">فَنُّ هندسةِ الأوامرِ في تعليمِ اللُّغةِ العربيَّةِ للنَّاطقينَ بغيرِهَا: إطار نظريٌّ ودليل عمليٌّ في توظيف تطبيقات الذَّكاء الاصطناعيِّ</span><span data-t="bookAuthor"></span></div>
+    <p class="nonprofit" data-t="footerNonprofit"></p>
+  </div>
 </div>
 
-<h2 data-l="ar">مساران في المنصة</h2>
-<h2 data-l="tr">Platformda İki Yol</h2>
-<div class="paths">
-  <div class="card"><strong data-l="ar">مسار المتعلم</strong><strong data-l="tr">Öğrenci Yolu</strong>
-    <p data-l="ar">تعلّم موجّه بحسب مستويات الإطار الأوروبي المرجعي CEFR.</p><p data-l="tr">CEFR düzeylerine göre yönlendirilmiş öğrenme.</p></div>
-  <div class="card"><strong data-l="ar">مسار المعلم</strong><strong data-l="tr">Öğretmen Yolu</strong>
-    <p data-l="ar">«خبير هندسة الأوامر» يساعد المعلم على بناء أوامره وتحسينها.</p><p data-l="tr">“Prompt Mühendisliği Uzmanı” öğretmenin promptlarını kurmasına ve geliştirmesine yardım eder.</p></div>
-</div>
-
-<h2 data-l="ar">الكتاب المرجعي</h2>
-<h2 data-l="tr">Başvuru Kitabı</h2>
-<div class="book">
-  <span class="t">فَنُّ هندسةِ الأوامرِ في تعليمِ اللُّغةِ العربيَّةِ للنَّاطقينَ بغيرِهَا: إطار نظريٌّ ودليل عمليٌّ في توظيف تطبيقات الذَّكاء الاصطناعيِّ</span>
-</div>
-
-<footer>
-  <p data-l="ar">نظرية بنان والكتاب المرجعي: د. أحمد درويش مؤذن، جامعة أوندوكوز مايس، سامسون</p>
-  <p data-l="tr">BENEN kuramı ve başvuru kitabı: Dr. Öğr. Üyesi Ahmet Derviş MÜEZZİN, Ondokuz Mayıs Üniversitesi, Samsun</p>
-  <p><a href="https://avesis.omu.edu.tr/ahmet.muezzin" target="_blank" rel="noopener">AVESIS</a> · <a href="https://moazenahmad.blogspot.com/" target="_blank" rel="noopener">Blog</a> · <a href="https://www.facebook.com/ahmad.moazen/" target="_blank" rel="noopener">Facebook</a> · <a href="https://whatsapp.com/channel/0029VbD4B7MBvvsXXiEqYE30" target="_blank" rel="noopener">WhatsApp</a></p>
-</footer>
-</div>
 <script>
+const T = {
+  ar:{
+    title:"بنان BENEN | المساعد الذكي لتعليم العربية للناطقين بغيرها",
+    brandSub:"المساعد الذكي لتعليم العربية للناطقين بغيرها",
+    langLabel:"لغة الواجهة", about:"حول", home:"الرئيسية", close:"إغلاق",
+    tagline:"علّم العربية وتعلّمها بذكاء",
+    homeLead:"مساعد تعليمي يحاور المتعلّم بمستواه، ويصنع للمعلّم أوامر الذكاء الاصطناعي التي يحتاجها في درسه، وفق <b>نظرية بنان في هندسة الأوامر لتعليم العربية للناطقين بغيرها</b> للدكتور أحمد درويش مؤذن.",
+    iLearner:"أنا متعلّم", iLearnerSub:"أريد أن أتعلّم العربية", startLearning:"ابدأ التعلّم",
+    iTeacher:"أنا معلّم", iTeacherSub:"أريد أن أستخدم الذكاء الاصطناعي في تعليم العربية", enterTeacher:"ادخل لوحة المعلّم",
+    theoryLine1:"نظرية بنان تبسّط ثلاثة أطر", fwParts:"لبناء الأمر", fwClear:"لصياغته", fwRefine:"لتحسينه", theoryLine2:"وتطبّقها في:",
+    footerTheory:"مبني على نظرية بنان في هندسة الأوامر لتعليم العربية للناطقين بغيرها",
+    footerNonprofit:"مشروع تعليمي خيري غير ربحي · نسخة تجريبية",
+    rights:"جميع الحقوق محفوظة لصاحب مشروع بنان الدكتور أحمد درويش مؤذن (2026) ©",
+    noCopy:"يُمنع نشر هذه النسخة التجريبية أو استنساخها لأغراض تجارية إلا بعد إذنٍ خطيٍّ من المؤلف وصاحب المشروع.",
+    aboutTitle:"عن بنان",
+    aboutIntro:"بنان نظرية في هندسة الأوامر لتعليم العربية للناطقين بغيرها، تقوم على مبدأ البلاغة «مطابقة الكلام لمقتضى الحال» وعلى فكرة المخاطَب المزدوج: النموذج الذكي والمتعلّم معًا. جُرّبت النظرية في الفصل الدراسي، ونُشرت نتائج التجربة في الكتاب المرجعي.",
+    fiveTitle:"العناصر الخمسة",
+    b1:"سياق المتعلّم ومستواه وهدفه.", b2:"أمر قصير واضح بلا حشو.", b3:"ترتيب أجزاء الأمر ترتيبًا يخدم المعنى.", b4:"أمثلة توجّه النموذج إلى المطلوب.", b5:"تقويم المخرجات في دورة مراجعة.",
+    bookLabel:"الكتاب المرجعي", bookAuthor:"د. أحمد درويش مؤذن"
+  },
+  en:{
+    title:"BENEN | The Smart Assistant for Teaching Arabic to Non-Native Speakers",
+    brandSub:"The smart assistant for teaching Arabic to non-native speakers",
+    langLabel:"Interface language", about:"About", home:"Home", close:"Close",
+    tagline:"Teach and learn Arabic, smartly",
+    homeLead:"A learning assistant that talks with learners at their own level and builds the AI prompts teachers need for their lessons, based on <b>the BENEN theory of prompt engineering for teaching Arabic to non-native speakers</b> by Dr. Ahmad Darwish Moazen.",
+    iLearner:"I'm a learner", iLearnerSub:"I want to learn Arabic", startLearning:"Start learning",
+    iTeacher:"I'm a teacher", iTeacherSub:"I want to use AI to teach Arabic", enterTeacher:"Open the teacher board",
+    theoryLine1:"BENEN simplifies three frameworks", fwParts:"to build the prompt", fwClear:"to word it", fwRefine:"to refine it", theoryLine2:"and applies them in:",
+    footerTheory:"Built on the BENEN theory of prompt engineering for teaching Arabic to non-native speakers",
+    footerNonprofit:"A non-profit, charitable educational project · Experimental version",
+    rights:"© 2026 All rights reserved to the owner of the BENEN project, Dr. Ahmad Darwish Moazen",
+    noCopy:"This experimental version may not be published or reproduced for commercial purposes without the written permission of the author and project owner.",
+    aboutTitle:"About BENEN",
+    aboutIntro:"BENEN is a theory of prompt engineering for teaching Arabic to non-native speakers. It rests on the rhetorical principle of fitting speech to its context (muṭābaqat al-kalām li-muqtaḍā al-ḥāl) and on the idea of a double addressee: the AI model and the learner together. The theory has been tested in the classroom, and the results are published in the reference book.",
+    fiveTitle:"The five elements",
+    b1:"The learner's context, level and goal.", b2:"A short, clear prompt with no padding.", b3:"Ordering the parts of the prompt so they serve the meaning.", b4:"Examples that steer the model toward the target.", b5:"Evaluating the output in a revision cycle.",
+    bookLabel:"Reference book", bookAuthor:"Dr. Ahmad Darwish Moazen"
+  },
+  tr:{
+    title:"BENEN | Ana Dili Arapça Olmayanlara Arapça Öğretiminde Akıllı Asistan",
+    brandSub:"Ana Dili Arapça Olmayanlara Arapça öğretiminde akıllı asistan",
+    langLabel:"Arayüz dili", about:"Hakkında", home:"Ana sayfa", close:"Kapat",
+    tagline:"Arapçayı akıllıca öğretin ve öğrenin",
+    homeLead:"Öğrenciyle kendi düzeyinde konuşan ve öğretmenin dersinde ihtiyaç duyduğu yapay zekâ promptlarını hazırlayan bir eğitim asistanı. Dr. Öğr. Üyesi Ahmet Derviş MÜEZZİN'in <b>Ana Dili Arapça Olmayanlara Arapça Öğretiminde BENEN Prompt Mühendisliği Kuramı</b>na dayanır.",
+    iLearner:"Öğrenciyim", iLearnerSub:"Arapça öğrenmek istiyorum", startLearning:"Öğrenmeye başla",
+    iTeacher:"Öğretmenim", iTeacherSub:"Arapça öğretiminde yapay zekâdan yararlanmak istiyorum", enterTeacher:"Öğretmen paneline gir",
+    theoryLine1:"BENEN kuramı üç çerçeveyi sadeleştirir", fwParts:"promptu kurmak için", fwClear:"ifade etmek için", fwRefine:"geliştirmek için", theoryLine2:"ve bunları şurada uygular:",
+    footerTheory:"Ana Dili Arapça Olmayanlara Arapça Öğretiminde BENEN Prompt Mühendisliği Kuramı üzerine kurulmuştur",
+    footerNonprofit:"Kâr amacı gütmeyen bir eğitim projesi · Deneme sürümü",
+    rights:"© 2026 Tüm hakları BENEN projesinin sahibi Dr. Öğr. Üyesi Ahmet Derviş MÜEZZİN'e aittir",
+    noCopy:"Bu deneme sürümü, yazarın ve proje sahibinin yazılı izni olmadan ticari amaçla yayımlanamaz ve çoğaltılamaz.",
+    aboutTitle:"BENEN hakkında",
+    aboutIntro:"BENEN, Ana Dili Arapça Olmayanlara Arapça öğretimi için geliştirilmiş bir prompt mühendisliği kuramıdır. Belâgatteki sözün hâlin gereğine uygunluğu (mutâbakatü'l-kelâm li-muktezâ'l-hâl) ilkesine ve çifte muhatap fikrine, yani yapay zekâ modeli ile öğrencinin birlikte muhatap alınmasına dayanır. Kuram sınıf ortamında denenmiş, sonuçları başvuru kitabında yayımlanmıştır.",
+    fiveTitle:"Beş unsur",
+    b1:"Öğrencinin bağlamı, düzeyi ve hedefi.", b2:"Kısa, açık ve gereksiz sözden arınmış prompt.", b3:"Prompt parçalarının anlama hizmet eden düzeni.", b4:"Modeli istenen sonuca yönlendiren örnekler.", b5:"Çıktının bir gözden geçirme döngüsünde değerlendirilmesi.",
+    bookLabel:"Başvuru kitabı", bookAuthor:"Dr. Öğr. Üyesi Ahmet Derviş MÜEZZİN"
+  }
+};
 (function(){
-  var html=document.documentElement,btns=document.querySelectorAll('.lang button');
-  function set(l){html.lang=l;html.dir=l==='ar'?'rtl':'ltr';
-    btns.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.set===l)});
-    try{localStorage.setItem('benen-lang',l)}catch(e){}}
-  btns.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.set)})});
-  var saved=null;try{saved=localStorage.getItem('benen-lang')}catch(e){}
-  if(saved==='tr'||(!saved&&/^tr/i.test(navigator.language||'')))set('tr');
+  const html=document.documentElement, btns=document.querySelectorAll('.langseg button');
+  function set(l){
+    const d=T[l]||T.ar;
+    html.lang=l; html.dir=l==='ar'?'rtl':'ltr'; document.title=d.title;
+    document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=d[e.dataset.t]||''});
+    document.querySelectorAll('[data-t-html]').forEach(e=>{e.innerHTML=d[e.dataset.tHtml]||''});
+    document.querySelectorAll('[data-t-aria]').forEach(e=>{e.setAttribute('aria-label',d[e.dataset.tAria]||'')});
+    btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.ui===l));
+    try{localStorage.setItem('benen-lang',l)}catch(e){}
+  }
+  btns.forEach(b=>b.addEventListener('click',()=>set(b.dataset.ui)));
+  let l=null; try{l=localStorage.getItem('benen-lang')}catch(e){}
+  if(!T[l]){const n=(navigator.language||'').toLowerCase(); l=n.startsWith('tr')?'tr':n.startsWith('ar')?'ar':n.startsWith('en')?'en':'ar'}
+  set(l);
+  const m=document.getElementById('aboutModal');
+  document.getElementById('aboutBtn').onclick=()=>{m.hidden=false};
+  document.getElementById('aboutClose').onclick=()=>{m.hidden=true};
+  m.addEventListener('click',e=>{if(e.target===m)m.hidden=true});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')m.hidden=true});
 })();
 </script>
 </body>
