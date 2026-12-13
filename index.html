@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>بنان BENEN | المساعد الذكي لتعليم العربية للناطقين بغيرها</title>
+<meta name="description" content="بنان BENEN: نظرية في هندسة الأوامر لتعليم العربية للناطقين بغيرها، ومنصة تفاعلية للمتعلم والمعلم. د. أحمد درويش مؤذن، جامعة أوندوكوز مايس.">
+<meta property="og:title" content="بنان BENEN">
+<meta property="og:description" content="المساعد الذكي لتعليم العربية للناطقين بغيرها">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cinzel:wght@600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#F6F2E6;--surface:#FFFDF6;--ink:#1E2619;--muted:#5D6551;--olive:#4A5B27;--gold:#A9822F;--gold-soft:#F1E6C8;--line:#DCD3BB;
+--f-ar:"Amiri",serif;--f-ui:"IBM Plex Sans Arabic",Tahoma,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#131711;--surface:#1B2018;--ink:#ECE8DA;--muted:#A7AD95;--olive:#A6BA6E;--gold:#D6B46C;--gold-soft:#3A3322;--line:#323A2C}}
+[lang="tr"]{--f-ui:"IBM Plex Sans","Segoe UI",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-ui);font-size:17px;line-height:1.75}
+.wrap{max-width:960px;margin-inline:auto;padding-inline:clamp(16px,4vw,32px)}
+header{display:flex;justify-content:space-between;align-items:center;padding-block:18px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700}
+.brand .lat{font-family:"Cinzel",serif;letter-spacing:.12em;color:var(--gold)}
+.brand .arb{font-family:var(--f-ar);font-size:1.6em;color:var(--olive)}
+.lang{display:flex;gap:6px}
+.lang button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer;font:inherit;font-size:.9em}
+.lang button[aria-pressed="true"]{background:var(--olive);color:var(--surface);border-color:var(--olive)}
+.hero{text-align:center;padding-block:clamp(48px,10vw,96px) 40px}
+.hero h1{font-family:var(--f-ar);font-size:clamp(2.6em,8vw,4.2em);color:var(--olive);margin:0;line-height:1.3}
+.hero .sub{font-size:1.2em;margin:12px auto 0;max-width:38em}
+.hero .note{color:var(--muted);margin-top:10px;font-size:.95em}
+.cta{display:inline-block;margin-top:30px;background:var(--olive);color:var(--surface);text-decoration:none;font-weight:600;padding:14px 34px;border-radius:14px;font-size:1.1em;box-shadow:0 14px 34px -22px rgba(40,48,20,.6)}
+.cta:hover{filter:brightness(1.08)}
+h2{font-size:1.4em;color:var(--olive);margin:48px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card .ar{font-family:var(--f-ar);font-size:1.5em;color:var(--gold);display:block}
+.card .en{font-size:.85em;color:var(--muted)}
+.card p{margin:8px 0 0;font-size:.95em}
+.paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.book{background:var(--gold-soft);border-radius:14px;padding:22px;margin-top:14px}
+.book .t{font-family:var(--f-ar);font-size:1.35em;direction:rtl;display:block}
+footer{border-top:1px solid var(--line);margin-top:56px;padding-block:24px;color:var(--muted);font-size:.92em;text-align:center}
+footer a{color:var(--olive)}
+[data-l]{display:none}
+html[lang="ar"] [data-l="ar"],html[lang="tr"] [data-l="tr"]{display:revert}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand"><span class="arb">بَنَان</span><span class="lat">BENEN</span></div>
+  <div class="lang">
+    <button type="button" data-set="ar" aria-pressed="true">العربية</button>
+    <button type="button" data-set="tr" aria-pressed="false">Türkçe</button>
+  </div>
+</header>
+
+<section class="hero">
+  <h1>بَنَان</h1>
+  <p class="sub" data-l="ar">المساعد الذكي لتعليم العربية للناطقين بغيرها</p>
+  <p class="sub" data-l="tr">Ana Dili Arapça Olmayanlara Arapça Öğretiminde Yapay Zekâ Asistanı</p>
+  <p class="note" data-l="ar">مشروع تعليمي خيري غير ربحي في مراحله التجريبية</p>
+  <p class="note" data-l="tr">Deneme aşamasında, kâr amacı gütmeyen bir eğitim projesi</p>
+  <a class="cta" href="https://claude.ai/artifact/6BMVuTDjGztJNbyBzHPZxV" target="_blank" rel="noopener">
+    <span data-l="ar">ادخل إلى المنصة</span><span data-l="tr">Platforma Gir</span>
+  </a>
+</section>
+
+<h2 data-l="ar">ما بنان؟</h2>
+<h2 data-l="tr">BENEN nedir?</h2>
+<p data-l="ar">بنان نظرية في هندسة الأوامر لتعليم العربية للناطقين بغيرها، تقوم على مبدأ البلاغة «مطابقة الكلام لمقتضى الحال» وعلى فكرة المخاطَب المزدوج: النموذج الذكي والمتعلم معًا. جُرّبت النظرية في الفصل الدراسي، ونُشرت نتائج التجربة في الكتاب.</p>
+<p data-l="tr">BENEN, Ana Dili Arapça Olmayanlara Arapça öğretimi için geliştirilmiş bir prompt mühendisliği kuramıdır. Belâgatteki “sözün hâlin gereğine uygunluğu” ilkesine ve çifte muhatap fikrine, yani yapay zekâ modeli ile öğrencinin birlikte muhatap alınmasına dayanır. Kuram sınıf ortamında denenmiş, deneme sonuçları kitapta yayımlanmıştır.</p>
+
+<h2 data-l="ar">العناصر الخمسة</h2>
+<h2 data-l="tr">Beş Unsur</h2>
+<div class="grid">
+  <div class="card"><span class="ar">المقام</span><span class="en">Background</span>
+    <p data-l="ar">سياق المتعلم ومستواه وهدفه.</p><p data-l="tr">Öğrencinin bağlamı, düzeyi ve hedefi.</p></div>
+  <div class="card"><span class="ar">الإيجاز</span><span class="en">Economy</span>
+    <p data-l="ar">أمر قصير واضح بلا حشو.</p><p data-l="tr">Kısa, açık ve gereksiz sözden arınmış prompt.</p></div>
+  <div class="card"><span class="ar">النَّظْم</span><span class="en">Nazm</span>
+    <p data-l="ar">ترتيب أجزاء الأمر ترتيبًا يخدم المعنى.</p><p data-l="tr">Prompt parçalarının anlama hizmet eden düzeni.</p></div>
+  <div class="card"><span class="ar">التمثيل</span><span class="en">Exemplification</span>
+    <p data-l="ar">أمثلة توجّه النموذج إلى المطلوب.</p><p data-l="tr">Modeli istenen sonuca yönlendiren örnekler.</p></div>
+  <div class="card"><span class="ar">النقد</span><span class="en">Naqd</span>
+    <p data-l="ar">تقويم المخرجات في دورة مراجعة.</p><p data-l="tr">Çıktının bir gözden geçirme döngüsünde değerlendirilmesi.</p></div>
+</div>
+
+<h2 data-l="ar">مساران في المنصة</h2>
+<h2 data-l="tr">Platformda İki Yol</h2>
+<div class="paths">
+  <div class="card"><strong data-l="ar">مسار المتعلم</strong><strong data-l="tr">Öğrenci Yolu</strong>
+    <p data-l="ar">تعلّم موجّه بحسب مستويات الإطار الأوروبي المرجعي CEFR.</p><p data-l="tr">CEFR düzeylerine göre yönlendirilmiş öğrenme.</p></div>
+  <div class="card"><strong data-l="ar">مسار المعلم</strong><strong data-l="tr">Öğretmen Yolu</strong>
+    <p data-l="ar">«خبير هندسة الأوامر» يساعد المعلم على بناء أوامره وتحسينها.</p><p data-l="tr">“Prompt Mühendisliği Uzmanı” öğretmenin promptlarını kurmasına ve geliştirmesine yardım eder.</p></div>
+</div>
+
+<h2 data-l="ar">الكتاب المرجعي</h2>
+<h2 data-l="tr">Başvuru Kitabı</h2>
+<div class="book">
+  <span class="t">فَنُّ هندسةِ الأوامرِ في تعليمِ اللُّغةِ العربيَّةِ للنَّاطقينَ بغيرِهَا: إطار نظريٌّ ودليل عمليٌّ في توظيف تطبيقات الذَّكاء الاصطناعيِّ</span>
+</div>
+
+<footer>
+  <p data-l="ar">نظرية بنان والكتاب المرجعي: د. أحمد درويش مؤذن، جامعة أوندوكوز مايس، سامسون</p>
+  <p data-l="tr">BENEN kuramı ve başvuru kitabı: Dr. Öğr. Üyesi Ahmet Derviş MÜEZZİN, Ondokuz Mayıs Üniversitesi, Samsun</p>
+  <p><a href="https://avesis.omu.edu.tr/ahmet.muezzin" target="_blank" rel="noopener">AVESIS</a> · <a href="https://moazenahmad.blogspot.com/" target="_blank" rel="noopener">Blog</a> · <a href="https://www.facebook.com/ahmad.moazen/" target="_blank" rel="noopener">Facebook</a> · <a href="https://whatsapp.com/channel/0029VbD4B7MBvvsXXiEqYE30" target="_blank" rel="noopener">WhatsApp</a></p>
+</footer>
+</div>
+<script>
+(function(){
+  var html=document.documentElement,btns=document.querySelectorAll('.lang button');
+  function set(l){html.lang=l;html.dir=l==='ar'?'rtl':'ltr';
+    btns.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.set===l)});
+    try{localStorage.setItem('benen-lang',l)}catch(e){}}
+  btns.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.set)})});
+  var saved=null;try{saved=localStorage.getItem('benen-lang')}catch(e){}
+  if(saved==='tr'||(!saved&&/^tr/i.test(navigator.language||'')))set('tr');
+})();
+</script>
+</body>
+</html>
