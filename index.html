@@ -275,7 +275,7 @@ const T = {
     brandSub:"Ana Dili Arapça Olmayanlara Arapça öğretiminde akıllı asistan",
     langLabel:"Arayüz dili", about:"Hakkında", home:"Ana sayfa", close:"Kapat",
     tagline:"Arapçayı akıllıca öğretin ve öğrenin",
-    homeLead:"Öğrenciyle kendi düzeyinde konuşan ve öğretmenin dersinde ihtiyaç duyduğu yapay zekâ promptlarını hazırlayan bir eğitim asistanı. Dr. Öğr. Üyesi Ahmet Derviş MÜEZZİN'in <b>Ana Dili Arapça Olmayanlara Arapça Öğretiminde BENEN Prompt Mühendisliği Kuramı</b>na dayanır.",
+    homeLead:"Öğrenciyle kendi düzeyinde konuşan ve öğretmenin dersinde ihtiyaç duyduğu yapay zekâ promptlarını hazırlayan bir eğitim asistanı. Dr. Öğr. Üyesi Ahmet Derviş MÜEZZİN'in geliştirdiği <b>Ana Dili Arapça Olmayanlara Arapça Öğretiminde BENEN Prompt Mühendisliği Kuramı</b> temel alınmıştır.",
     iLearner:"Öğrenciyim", iLearnerSub:"Arapça öğrenmek istiyorum", startLearning:"Öğrenmeye başla",
     iTeacher:"Öğretmenim", iTeacherSub:"Arapça öğretiminde yapay zekâdan yararlanmak istiyorum", enterTeacher:"Öğretmen paneline gir",
     theoryLine1:"BENEN kuramı üç çerçeveyi sadeleştirir", fwParts:"promptu kurmak için", fwClear:"ifade etmek için", fwRefine:"geliştirmek için", theoryLine2:"ve bunları şurada uygular:",
@@ -303,7 +303,7 @@ const T = {
   }
   btns.forEach(b=>b.addEventListener('click',()=>set(b.dataset.ui)));
   let l=null; try{l=localStorage.getItem('benen-lang')}catch(e){}
-  if(!T[l]){const n=(navigator.language||'').toLowerCase(); l=n.startsWith('tr')?'tr':n.startsWith('ar')?'ar':n.startsWith('en')?'en':'ar'}
+  if(!T[l])l='ar';
   set(l);
   const m=document.getElementById('aboutModal');
   document.getElementById('aboutBtn').onclick=()=>{m.hidden=false};
